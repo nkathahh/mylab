@@ -3,9 +3,55 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Audio Player Nelly Nkatha</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
     
+<div class="player">
+  <h2> Audio Player</h2>
+  <p id="trackName">No file loaded</p>
+ 
+  <input type="file" id="fileInput" accept="audio/*" />
+ 
+  <div class="progress-row">
+    <span id="currentTime">0:00</span>
+    <input type="range" id="seekBar" value="0" min="0" max="100" step="0.1" />
+    <span id="duration">0:00</span>
+  </div>
+ 
+  <div class="controls">
+    <button id="skipBackBtn">-10s</button>
+    <button id="playBtn">▶ Play</button>
+    <button id="skipFwdBtn">+10s</button>
+  </div>
+ 
+  <div class="controls">
+    <button id="muteBtn"> Mute</button>
+    <button id="loopBtn"> Loop</button>
+  </div>
+ 
+  <div class="volume-row">
+    <span>Volume</span>
+    <input type="range" id="volumeBar" min="0" max="1" step="0.01" value="1" />
+    <span id="volPct">100%</span>
+  </div>
+ 
+  <div class="speed-row">
+    <span>Speed</span>
+    <select id="speedSelect">
+      <option value="0.5">0.5×</option>
+      <option value="0.75">0.75×</option>
+      <option value="1" selected>1× (Normal)</option>
+      <option value="1.5">1.5×</option>
+      <option value="2">2×</option>
+    </select>
+  </div>
+</div>
+ 
+<audio id="audio"></audio>
+
+<script src="script.js"></script>
+
 </body>
 </html>
